@@ -48,11 +48,11 @@ The background file contains all training patients and exactly
 the following six columns, in this order:
 
 ```text
-PLT,APTT,PCT,CREA,MONO,SFTSV_RNA
+PLT,APTT,PCT,CREA,MONO,SFTSV_RNA_load
 ```
 
 Values must match the preprocessing used during model training.
-In this file, `SFTSV_RNA` must already be log10-transformed.
+In this file, `SFTSV_RNA_load` must already be log10-transformed.
 
 Do not include outcome labels, patient identifiers, or an index column.
 
@@ -61,6 +61,44 @@ probability of outcome class 1. Red contributions increase the
 predicted probability relative to the background reference;
 blue contributions decrease it.
 
-## Run
 
+
+## Run Locally
+
+Install the dependencies:
+
+```bash
+python -m pip install -r requirements.txt
 ```
+
+Start the application:
+
+```bash
+python -m streamlit run web.py
+```
+
+Enter all six laboratory measurements and click **Make Prediction**.
+
+## Deploy on Streamlit Community Cloud
+
+1. Upload the required files to a GitHub repository.
+2. Open https://streamlit.io/cloud and sign in.
+3. Select the repository and the `master` branch.
+4. Set the main file path to `web.py`.
+5. In Advanced settings, select a Python version compatible
+   with the dependencies and the model training environment.
+6. Deploy the application.
+
+## Interpretation and Intended Use
+
+Predicted probabilities of 0.2153 or higher are classified as high risk;
+lower probabilities are classified as low risk.
+
+SHAP values explain contributions to the model prediction
+and do not represent causal effects.
+
+This application is intended for research use.
+The model has undergone internal validation, but external validation
+is needed before routine clinical implementation.
+Predictions do not replace clinical judgment.
+A low-risk classification does not exclude subsequent deterioration.
