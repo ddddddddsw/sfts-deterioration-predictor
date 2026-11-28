@@ -32,7 +32,7 @@ FEATURE_NAMES = [
     "PCT",
     "CREA",
     "MONO",
-    "SFTSV_RNA"
+    "SFTSV_RNA_load"
 ]
 
 THRESHOLD = 0.2153
@@ -365,7 +365,7 @@ if st.button("Make Prediction"):
             "E[f(X)] is the mean predicted probability in the "
             "training background data. Red contributions increase "
             "the predicted probability, while blue contributions "
-            "decrease it. SFTSV_RNA is displayed on the log10 scale."
+            "decrease it. SFTSV_RNA_load is displayed on the log10 scale."
         )
 
 
@@ -394,6 +394,6 @@ if st.button("Make Prediction"):
     with st.expander("View model input"):
         st.dataframe(features, hide_index=True)
         st.caption(
-            "SFTSV_RNA is expressed as log₁₀(TCID₅₀/mL). "
+            "SFTSV_RNA_load is expressed as log₁₀(TCID₅₀/mL). "
             "The other predictors retain their original units."
         )
